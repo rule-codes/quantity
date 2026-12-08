@@ -1,9 +1,0 @@
-description: "Quantities for Swift: a kind of quantity with its dimension, and the arithmetic every quantity of one kind shares."
-topics:
-  - primitives
-  - quantity
-  - physics
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
