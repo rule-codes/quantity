@@ -1,6 +1,6 @@
 # quantity
 
-Use this package when a number is an amount of something physical (a length, a mass, a force, a decay rate) and must never be mixed up with an amount of another kind. Each kind is a tag that conforms to `Quantity.Kind` and states its `Quantity.Dimension`, and an amount is a `Tagged<Kind, Scalar>` of swift-tagged. This package gives every such amount its arithmetic once. The quantity atoms (swift-length, swift-mass, swift-force and the others) declare the kinds and the equations between them.
+Use this package when a number is an amount of something physical (a length, a mass, a force, a decay rate) and must never be mixed up with an amount of another kind. Each kind is a tag that conforms to `Quantity.Kind` and states its `Quantity.Dimension`, and an amount is a `Tagged<Kind, Scalar>` of tagged. This package gives every such amount its arithmetic once. The quantity atoms (length, mass, force and the others) declare the kinds and the equations between them.
 
 ## Laws
 
