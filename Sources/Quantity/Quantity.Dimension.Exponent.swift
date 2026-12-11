@@ -1,6 +1,5 @@
 extension Quantity.Dimension {
-    /// The power a base dimension is raised to in a dimension: a whole number, negative for a quotient.
-    public struct Exponent: Hashable, Sendable {
+    @frozen public struct Exponent: Hashable, Sendable {
         @usableFromInline
         var power: Int
 

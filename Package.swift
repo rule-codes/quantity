@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Quantity", targets: ["Quantity"])
+        .library(name: "Quantity", targets: ["Quantity"]),
+        .library(name: "Quantity Test Support", targets: ["Quantity Test Support"]),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/tagged", branch: "main")
@@ -24,10 +25,18 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged")
             ]
         ),
+        .target(
+            name: "Quantity Test Support",
+            dependencies: [
+                .target(name: "Quantity")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Quantity Tests",
             dependencies: [
-                .target(name: "Quantity")
+                .target(name: "Quantity"),
+                .target(name: "Quantity Test Support"),
             ]
         ),
     ],

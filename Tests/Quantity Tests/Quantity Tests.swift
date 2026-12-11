@@ -1,4 +1,5 @@
 import Quantity
+import Quantity_Test_Support
 import Testing
 
 enum `Quantity Tests` {}
@@ -80,6 +81,29 @@ extension `Quantity Tests` {
         @Test func `An amount is laid out exactly as its number`() {
             #expect(MemoryLayout<Distance>.size == MemoryLayout<Double>.size)
             #expect(MemoryLayout<Tagged<`Quantity Tests`.Distance, Float>>.stride == MemoryLayout<Float>.stride)
+        }
+    }
+
+    @Suite struct `A kind obeys the laws of its dimension and its amounts` {
+        @Test func `The dimension of a kind is its own, and one is the identity`() {
+            let distance = Quantity.Laws.dimension(`Quantity Tests`.Distance.self)
+            let speed = Quantity.Laws.dimension(`Quantity Tests`.Speed.self)
+            #expect(distance)
+            #expect(speed)
+        }
+
+        @Test func `Amounts add, subtract and negate as their numbers do`() {
+            for (lhs, rhs) in [(0, 0), (2, 3), (-4, 9), (100, -100)] {
+                let holds = Quantity.Laws.addition(`Quantity Tests`.Duration.self, lhs, rhs)
+                #expect(holds)
+            }
+        }
+
+        @Test func `Scaling an amount scales its number`() {
+            for (amount, factor) in [(0, 5), (2, 3), (-4, 9), (7, -1)] {
+                let holds = Quantity.Laws.scaling(`Quantity Tests`.Pitch.self, amount, by: factor)
+                #expect(holds)
+            }
         }
     }
 }

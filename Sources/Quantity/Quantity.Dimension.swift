@@ -1,7 +1,5 @@
 extension Quantity {
-    /// A dimension: the exponents of the seven base dimensions of the International System of Quantities,
-    /// length, mass, time, electric current, thermodynamic temperature, amount of substance and luminous intensity.
-    public struct Dimension: Hashable, Sendable {
+    @frozen public struct Dimension: Hashable, Sendable {
         public var length: Exponent
         public var mass: Exponent
         public var time: Exponent
@@ -32,14 +30,11 @@ extension Quantity {
 }
 
 extension Quantity.Dimension {
-    /// The dimension of a pure number: every exponent zero.
     public static var one: Self { Self() }
 
-    /// The dimension of the kind `Kind`.
     @inlinable
     public static func of<Kind: Quantity.Kind>(_: Kind.Type) -> Self { Kind.dimension }
 
-    /// The dimension of a product: the exponents added.
     @inlinable
     public static func * (lhs: Self, rhs: Self) -> Self {
         Self(
@@ -53,7 +48,6 @@ extension Quantity.Dimension {
         )
     }
 
-    /// The dimension of a quotient: the exponents subtracted.
     @inlinable
     public static func / (lhs: Self, rhs: Self) -> Self {
         Self(
