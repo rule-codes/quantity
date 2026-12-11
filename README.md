@@ -29,5 +29,8 @@ Class: atom.
 ## Laws
 
 - `Quantity.Laws.addition(_:_:_:)`
+- `Quantity.Laws.comparison(_:_:_:)`
+- `Quantity.Laws.construction(_:_:)`
 - `Quantity.Laws.dimension(_:)`
+- `Quantity.Laws.division(_:_:by:)`
 - `Quantity.Laws.scaling(_:_:by:)`

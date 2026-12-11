@@ -27,6 +27,37 @@ extension `Quantity Tests` {
 }
 
 extension `Quantity Tests` {
+    struct Gaussian: SignedNumeric, Hashable {
+        var real: Int
+        var imaginary: Int
+
+        init(_ real: Int, _ imaginary: Int) {
+            self.real = real
+            self.imaginary = imaginary
+        }
+
+        init(integerLiteral value: Int) { self.init(value, 0) }
+
+        init?<Source: BinaryInteger>(exactly source: Source) {
+            guard let real = Int(exactly: source) else { return nil }
+            self.init(real, 0)
+        }
+
+        var magnitude: Int { real * real + imaginary * imaginary }
+
+        static func + (lhs: Self, rhs: Self) -> Self { Self(lhs.real + rhs.real, lhs.imaginary + rhs.imaginary) }
+
+        static func - (lhs: Self, rhs: Self) -> Self { Self(lhs.real - rhs.real, lhs.imaginary - rhs.imaginary) }
+
+        static func * (lhs: Self, rhs: Self) -> Self {
+            Self(lhs.real * rhs.real - lhs.imaginary * rhs.imaginary, lhs.real * rhs.imaginary + lhs.imaginary * rhs.real)
+        }
+
+        static func *= (lhs: inout Self, rhs: Self) { lhs = lhs * rhs }
+    }
+}
+
+extension `Quantity Tests` {
     @Suite struct `A dimension multiplies and divides by its exponents` {
         @Test func `A product adds the exponents and a quotient subtracts them`() {
             let length = Quantity.Dimension(length: 1)
@@ -39,6 +70,19 @@ extension `Quantity Tests` {
             let force = Quantity.Dimension(length: 1, mass: 1, time: -2)
             #expect(force * .one == force)
             #expect(force / force == .one)
+        }
+
+        @Test func `Each of the seven exponents adds in a product and subtracts in a quotient`() {
+            let a = Quantity.Dimension(length: 1, mass: 2, time: 3, current: 4, temperature: 5, amount: 6, luminosity: 7)
+            let b = Quantity.Dimension(length: 7, mass: -6, time: 5, current: -4, temperature: 3, amount: -2, luminosity: 1)
+            #expect(a * b == Quantity.Dimension(length: 8, mass: -4, time: 8, current: 0, temperature: 8, amount: 4, luminosity: 8))
+            #expect(a / b == Quantity.Dimension(length: -6, mass: 8, time: -2, current: 8, temperature: 2, amount: 8, luminosity: 6))
+        }
+
+        @Test func `One has every exponent zero`() {
+            let one = Quantity.Dimension.one
+            let exponents = [one.length, one.mass, one.time, one.current, one.temperature, one.amount, one.luminosity]
+            #expect(exponents.allSatisfy { $0 == 0 })
         }
 
         @Test func `Two kinds may share a dimension`() {
@@ -97,6 +141,36 @@ extension `Quantity Tests` {
                 let holds = Quantity.Laws.addition(`Quantity Tests`.Duration.self, lhs, rhs)
                 #expect(holds)
             }
+        }
+
+        @Test func `An amount is made from its number as it is, with no check`() {
+            for scalar in [0, -5, 1.5, -Double.infinity, Double.greatestFiniteMagnitude] {
+                let holds = Quantity.Laws.construction(`Quantity Tests`.Distance.self, scalar)
+                #expect(holds)
+            }
+            #expect(`Quantity Tests`.Distance.amount(Double.nan).underlying.isNaN)
+        }
+
+        @Test func `Dividing by a number divides the amount, and two amounts divide to their ratio`() {
+            for (amount, divisor) in [(6.0, 3.0), (-1.5, 0.5), (0, 7), (10, -4)] {
+                let holds = Quantity.Laws.division(`Quantity Tests`.Speed.self, amount, by: divisor)
+                #expect(holds)
+            }
+        }
+
+        @Test func `Equality, hashing and order are those of the number`() {
+            for (lhs, rhs) in [(0, 0), (2, 3), (3, 2), (-4, -4), (Int.min, Int.max)] {
+                let holds = Quantity.Laws.comparison(`Quantity Tests`.Rate.self, lhs, rhs)
+                #expect(holds)
+            }
+        }
+
+        @Test func `Amounts accept a complex number`() {
+            typealias Complex = `Quantity Tests`.Gaussian
+            let sum = `Quantity Tests`.Distance.amount(Complex(1, 2)) + `Quantity Tests`.Distance.amount(Complex(3, -1))
+            #expect(sum == `Quantity Tests`.Distance.amount(Complex(4, 1)))
+            #expect(`Quantity Tests`.Distance.amount(Complex(1, 1)) * Complex(0, 1) == `Quantity Tests`.Distance.amount(Complex(-1, 1)))
+            #expect(-`Quantity Tests`.Distance.amount(Complex(1, -1)) == `Quantity Tests`.Distance.amount(Complex(-1, 1)))
         }
 
         @Test func `Scaling an amount scales its number`() {
