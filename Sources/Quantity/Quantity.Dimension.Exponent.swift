@@ -1,5 +1,5 @@
 extension Quantity.Dimension {
-    @frozen public struct Exponent: Hashable, Sendable {
+    @frozen public struct Exponent: Hashable {
         @usableFromInline
         var power: Int
 

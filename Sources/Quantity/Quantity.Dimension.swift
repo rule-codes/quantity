@@ -1,5 +1,5 @@
 extension Quantity {
-    @frozen public struct Dimension: Hashable, Sendable {
+    @frozen public struct Dimension: Hashable {
         public var length: Exponent
         public var mass: Exponent
         public var time: Exponent
