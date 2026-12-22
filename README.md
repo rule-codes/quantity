@@ -4,6 +4,14 @@ Use this package when a number is an amount of something physical (a length, a m
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/quantity", branch: "main")`
+- `.product(name: "Quantity", package: "quantity")`
+- `.product(name: "Quantity Test Support", package: "quantity")`
+
 ## Products
 
 - `Quantity` (library)
@@ -25,6 +33,10 @@ Class: atom.
 - `Quantity.Dimension` (struct)
 - `Quantity.Dimension.Exponent` (struct)
 - `Quantity.Kind` (protocol)
+
+### Quantity_Test_Support
+
+- `Quantity.Laws` (enum)
 
 ## Laws
 
