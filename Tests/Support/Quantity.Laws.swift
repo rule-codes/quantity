@@ -2,7 +2,6 @@ public import Quantity
 
 extension Quantity {
 
-    @frozen
     public enum Laws {}
 }
 

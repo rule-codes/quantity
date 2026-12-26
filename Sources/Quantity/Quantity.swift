@@ -1,1 +1,1 @@
-@frozen public enum Quantity {}
+public enum Quantity {}
