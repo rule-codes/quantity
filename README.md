@@ -31,6 +31,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `Quantity` (enum)
 - `Quantity.Dimension` (struct)
+- `Quantity.Dimension.Error` (enum)
 - `Quantity.Dimension.Exponent` (struct)
 - `Quantity.Kind` (protocol)
 
