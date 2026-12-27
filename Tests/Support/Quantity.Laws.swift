@@ -10,9 +10,13 @@ extension Quantity.Laws {
     @inlinable
     public static func dimension<Kind: Quantity.Kind>(_: Kind.Type) -> Bool {
         let dimension = Quantity.Dimension.of(Kind.self)
-        return dimension == Kind.dimension
-            && dimension / dimension == .one
-            && dimension * .one == dimension
+        do throws(Quantity.Dimension.Error) {
+            let quotient = try dimension / dimension
+            let product = try dimension * .one
+            return dimension == Kind.dimension && quotient == .one && product == dimension
+        } catch {
+            return false
+        }
     }
 
     @inlinable

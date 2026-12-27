@@ -21,6 +21,10 @@ extension `Quantity Tests` {
         static var dimension: Quantity.Dimension { Quantity.Dimension(time: -1) }
     }
 
+    enum Boundless: Quantity.Kind {
+        static var dimension: Quantity.Dimension { Quantity.Dimension(length: -9_223_372_036_854_775_808) }
+    }
+
     enum Pitch: Quantity.Kind {
         static var dimension: Quantity.Dimension { Quantity.Dimension(time: -1) }
     }
@@ -59,24 +63,36 @@ extension `Quantity Tests` {
 
 extension `Quantity Tests` {
     @Suite struct `A dimension multiplies and divides by its exponents` {
-        @Test func `A product adds the exponents and a quotient subtracts them`() {
+        @Test func `A product adds the exponents and a quotient subtracts them`() throws {
             let length = Quantity.Dimension(length: 1)
             let time = Quantity.Dimension(time: 1)
-            #expect(length / time == Quantity.Dimension.of(`Quantity Tests`.Speed.self))
-            #expect((length / time) * time == length)
+            #expect(try length / time == Quantity.Dimension.of(`Quantity Tests`.Speed.self))
+            #expect(try (length / time) * time == length)
         }
 
-        @Test func `One is the identity, and a dimension over itself is one`() {
+        @Test func `One is the identity, and a dimension over itself is one`() throws {
             let force = Quantity.Dimension(length: 1, mass: 1, time: -2)
-            #expect(force * .one == force)
-            #expect(force / force == .one)
+            #expect(try force * .one == force)
+            #expect(try force / force == .one)
         }
 
-        @Test func `Each of the seven exponents adds in a product and subtracts in a quotient`() {
+        @Test func `Each of the seven exponents adds in a product and subtracts in a quotient`() throws {
             let a = Quantity.Dimension(length: 1, mass: 2, time: 3, current: 4, temperature: 5, amount: 6, luminosity: 7)
             let b = Quantity.Dimension(length: 7, mass: -6, time: 5, current: -4, temperature: 3, amount: -2, luminosity: 1)
-            #expect(a * b == Quantity.Dimension(length: 8, mass: -4, time: 8, current: 0, temperature: 8, amount: 4, luminosity: 8))
-            #expect(a / b == Quantity.Dimension(length: -6, mass: 8, time: -2, current: 8, temperature: 2, amount: 8, luminosity: 6))
+            #expect(try a * b == Quantity.Dimension(length: 8, mass: -4, time: 8, current: 0, temperature: 8, amount: 4, luminosity: 8))
+            #expect(try a / b == Quantity.Dimension(length: -6, mass: 8, time: -2, current: 8, temperature: 2, amount: 8, luminosity: 6))
+        }
+
+        @Test func `A product or quotient whose exponent does not fit is refused`() throws {
+            let largest = Quantity.Dimension(length: 9_223_372_036_854_775_807)
+            let smallest = Quantity.Dimension(length: -9_223_372_036_854_775_808)
+            let length = Quantity.Dimension(length: 1)
+            #expect(try (largest / length) * length == largest)
+            #expect(try (smallest * length) / length == smallest)
+            #expect(throws: Quantity.Dimension.Error.overflow) { try largest * length }
+            #expect(throws: Quantity.Dimension.Error.overflow) { try smallest / length }
+            let holds = Quantity.Laws.dimension(`Quantity Tests`.Boundless.self)
+            #expect(holds)
         }
 
         @Test func `One has every exponent zero`() {

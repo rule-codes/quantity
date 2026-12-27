@@ -36,8 +36,8 @@ extension Quantity.Dimension {
     public static func of<Kind: Quantity.Kind>(_: Kind.Type) -> Self { Kind.dimension }
 
     @inlinable
-    public static func * (lhs: Self, rhs: Self) -> Self {
-        Self(
+    public static func * (lhs: Self, rhs: Self) throws(Error) -> Self {
+        try Self(
             length: lhs.length + rhs.length,
             mass: lhs.mass + rhs.mass,
             time: lhs.time + rhs.time,
@@ -49,8 +49,8 @@ extension Quantity.Dimension {
     }
 
     @inlinable
-    public static func / (lhs: Self, rhs: Self) -> Self {
-        Self(
+    public static func / (lhs: Self, rhs: Self) throws(Error) -> Self {
+        try Self(
             length: lhs.length - rhs.length,
             mass: lhs.mass - rhs.mass,
             time: lhs.time - rhs.time,
